@@ -1258,6 +1258,7 @@ namespace MiniApps.SpaghettiUI
                                                     ""idReqSistemaCliente"": ""82F995C4-7487-4363-9406-A1DE2A9636D1"",
                                                     ""dtHrReqJdPi"": ""2024-04-17T15:34:33.540Z"",
                                                     ""dtHrSituacao"": ""2024-04-17T15:34:52.179Z"",
+                                                    ""dtHrEfetivacao"": ""2024-04-17T15:34:33.540Z"",
                                                     ""stJdPi"": 9,
                                                     ""stJdPiProc"": 9, 
                                                     ""endToEndId"": ""E5911813320240417153433540944977"",

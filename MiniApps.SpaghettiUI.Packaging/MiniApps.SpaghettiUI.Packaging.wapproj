@@ -69,7 +69,7 @@
       <SubType>Designer</SubType>
     </PRIResource>
     <Content Include="Package.appinstaller" />
-	  <None Include="MiniApps.SpaghettiUI.Packaging_TemporaryKey.pfx" />
+    <None Include="MiniApps.SpaghettiUI.Packaging_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MiniApps.SpaghettiUI\MiniApps.SpaghettiUI.csproj">
@@ -77,22 +77,29 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-  <SDKReference Include="Microsoft.VCLibs,Version=14.0">
-    <TargetedSDKConfiguration Condition="'$(Configuration)'!='Debug'">Retail</TargetedSDKConfiguration>
-    <TargetedSDKConfiguration Condition="'$(Configuration)'=='Debug'">Debug</TargetedSDKConfiguration>
-    <TargetedSDKArchitecture>$(PlatformShortName)</TargetedSDKArchitecture>
-    <Implicit>true</Implicit>
-  </SDKReference>
-</ItemGroup>
-<Import Project="$(WapProjPath)\Microsoft.DesktopBridge.targets" />
-<Target Name="_StompSourceProjectForWapProject" BeforeTargets="_ConvertItems">
-  <ItemGroup>
-    <_TemporaryFilteredWapProjOutput Include="@(_FilteredNonWapProjProjectOutput)" />
-    <_FilteredNonWapProjProjectOutput Remove="@(_TemporaryFilteredWapProjOutput)" />
-    <_FilteredNonWapProjProjectOutput Include="@(_TemporaryFilteredWapProjOutput)">
-      <SourceProject>
-      </SourceProject>
-    </_FilteredNonWapProjProjectOutput>
+    <SDKReference Include="Microsoft.VCLibs,Version=14.0">
+      <TargetedSDKConfiguration Condition="'$(Configuration)'!='Debug'">Retail</TargetedSDKConfiguration>
+      <TargetedSDKConfiguration Condition="'$(Configuration)'=='Debug'">Debug</TargetedSDKConfiguration>
+      <TargetedSDKArchitecture>$(PlatformShortName)</TargetedSDKArchitecture>
+      <Implicit>true</Implicit>
+    </SDKReference>
   </ItemGroup>
-</Target>
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="System.Private.Uri" Version="4.3.2" />
+    <PackageReference Include="System.Text.Json" Version="6.0.10" />
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
+  </ItemGroup>
+  <Import Project="$(WapProjPath)\Microsoft.DesktopBridge.targets" />
+  <Target Name="_StompSourceProjectForWapProject" BeforeTargets="_ConvertItems">
+    <ItemGroup>
+      <_TemporaryFilteredWapProjOutput Include="@(_FilteredNonWapProjProjectOutput)" />
+      <_FilteredNonWapProjProjectOutput Remove="@(_TemporaryFilteredWapProjOutput)" />
+      <_FilteredNonWapProjProjectOutput Include="@(_TemporaryFilteredWapProjOutput)">
+        <SourceProject>
+        </SourceProject>
+      </_FilteredNonWapProjProjectOutput>
+    </ItemGroup>
+  </Target>
 </Project>
